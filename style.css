@@ -1,0 +1,49 @@
+:root { font-family: system-ui,'Segoe UI',sans-serif; color: #ecf1ed; background: #131c22; --panel:#1c2830; --line:#40515c; --sub:#c2cfce; --mint:#84d0b5; --lime:#e1bd70; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { max-width:1050px; margin:0 auto; padding:30px 23px 42px; }
+.page-header, .heading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+.page-header { border-bottom:1px solid var(--line); padding:0 0 18px; margin-bottom:16px; }
+h1,h2,h3,p { margin:0; }
+h1 { font-size:clamp(39px,7vw,76px); font-weight:760; letter-spacing:-.065em; line-height:1; }
+h2 { font-size:1.25rem; letter-spacing:-.035em; }
+h3 { font-size:1rem; }
+.page-header p, output, #delivery-summary { color:var(--sub); font-size:.91rem; margin-top:4px; }
+.gantry, .panel { min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:7px; padding:15px; }
+.gantry { background:#121d25; }
+.gantry h2 { color:var(--mint); }
+.beam { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); margin:14px 0 8px; }
+.beam-cell { display:grid; grid-template-rows:34px 37px 31px; text-align:center; font-variant-numeric:tabular-nums; min-width:0; }
+.crate { align-self:end; margin:0 2px; min-width:0; background:transparent; color:#142126; border-radius:4px 4px 0 0; display:grid; place-items:center; min-height:31px; font-size:clamp(.58rem,1.7vw,.84rem); line-height:1.1; font-weight:730; }
+.crate.glass { background:#b7ddd5; }
+.crate.coil { background:#f6ab6b; }
+.crate.token { background:#ddc078; }
+.socket { display:grid; place-items:center; background:#546c78; border:1px solid #79929c; margin-right:-1px; color:white; }
+.socket.target { background:#40796a; border-color:#91c8ba; }
+.foot { justify-self:center; display:grid; place-items:center; margin:0; width:78%; color:#16232b; font-size:.78rem; font-weight:820; }
+.foot.fitted { background:#e3bc74; clip-path:polygon(12% 0,88% 0,100% 100%,0 100%); }
+.reaction { color:var(--mint); border-top:1px dashed var(--line); padding-top:9px; font-family:ui-monospace,monospace; min-height:28px; }
+.workbench { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:13px; margin-top:13px; }
+.buttons { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+.move-cargo { display:flex; flex-wrap:wrap; align-items:end; gap:9px; margin-top:13px; }
+.move-cargo label { display:grid; gap:5px; font-size:.85rem; color:var(--sub); }
+button,select,.file { padding:7px 10px; font:inherit; font-size:.84rem; min-height:35px; border-radius:4px; color:#ecf1ed; border:1px solid #627680; background:#253840; }
+button,select,.file { cursor:pointer; }
+button:hover, .file:hover { background:#344e58; }
+button:disabled { cursor:default; opacity:.45; }
+button:focus-visible,select:focus-visible,.file:focus-within { outline:2px solid var(--lime); outline-offset:3px; }
+.bearing-controls { margin-top:11px; display:grid; gap:7px; }
+#notice { min-height:55px; margin:12px 0 8px; font-size:.9rem; color:var(--mint); }
+#notice[data-error=true] { color:#ffcd9d; }
+.tickets { display:grid; gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:12px; }
+.tickets article { display:grid; gap:6px; border:1px solid var(--line); border-radius:4px; padding:8px; }
+.tickets article[data-ready=true] { border-color:var(--mint); background:#233b39; }
+.tickets p { color:var(--sub); font-size:.8rem; }
+.tickets b { font-size:.75rem; color:var(--mint); }
+.log { margin-top:13px; }
+#history { margin:9px 0; padding-left:27px; line-height:1.45; max-height:13rem; overflow:auto; font-size:.89rem; color:var(--sub); }
+.storage { margin-top:12px; padding-top:9px; border-top:1px solid var(--line); }
+.file { position:relative; display:inline-flex; align-items:center; }
+.file input { opacity:0; position:absolute; inset:0; width:100%; cursor:pointer; }
+@media (max-width:740px) { main { padding:20px 12px 37px; } .workbench { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:390px) { .panel,.gantry { padding:10px; } .tickets { grid-template-columns:minmax(0,1fr); } }

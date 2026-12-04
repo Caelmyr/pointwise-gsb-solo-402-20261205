@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bearing Shift</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="page-header"><div><h1>Bearing Shift</h1><p>Move the loaded beam to socket 5.</p></div><button id="reset">Reset beam</button></header>
+    <section class="gantry" aria-labelledby="beam-title">
+      <div class="heading"><h2 id="beam-title">Load beam</h2><output id="moves"></output></div>
+      <div id="beam" class="beam" aria-label="Beam loads and support sockets"></div>
+      <div id="reaction" class="reaction" aria-label="Actual supported loads"></div>
+    </section>
+    <div class="workbench">
+      <section class="panel" aria-labelledby="controls-title">
+        <h2 id="controls-title">Make a move</h2>
+        <div class="move-cargo">
+          <label>Load <select id="load"><option value="glass">Glass · 3</option><option value="coil">Coil · 2</option><option value="token">Token · 1</option></select></label>
+          <div class="buttons"><button id="left">Slide left</button><button id="right">Slide right</button></div>
+        </div>
+        <div class="bearing-controls" aria-label="Bearing moves">
+          <div class="buttons"><button id="fitQ">Fit spare Q at 5</button><button id="fitJ">Fit jack J at 6</button></div>
+          <div class="buttons"><button id="slideP">Slide original P</button><button id="liftP">Lift P</button><button id="liftQ">Lift Q</button><button id="liftJ">Lift J</button></div>
+        </div>
+        <p id="notice" role="status" aria-live="polite"></p>
+        <button id="undo">Undo accepted move</button>
+      </section>
+      <section class="panel" aria-labelledby="tickets-title">
+        <h2 id="tickets-title">Delivery tickets</h2>
+        <p id="delivery-summary"></p>
+        <div class="tickets">
+          <article data-ticket="quick"><h3>Quick transfer</h3><p>Spare Q installed in four moves.</p><b></b><button id="example-quick">Replay quick transfer</button></article>
+          <article data-ticket="original"><h3>Keep the original</h3><p>Original P installed within seven moves.</p><b></b><button id="example-original">Replay original transfer</button></article>
+        </div>
+      </section>
+    </div>
+    <section class="panel log" aria-labelledby="log-title">
+      <div class="heading"><h2 id="log-title">Move log</h2><button id="csv">Download load ledger</button></div>
+      <ol id="history"></ol>
+      <div class="buttons storage"><button id="save">Save session</button><button id="open">Open saved session</button><button id="export">Export session</button><label class="file">Import session <input id="import" type="file" accept=".json,application/json"></label></div>
+    </section>
+  </main>
+</body>
+</html>
