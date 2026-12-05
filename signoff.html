@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bearing Shift · 现场秤卡稳健签收</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='11' width='28' height='4' rx='1' fill='%2384d0b5'/%3E%3Cpath d='M12 15h8l-4 11z' fill='%23e1bd70'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="signoff.css">
+  <script type="module" src="src/signoff-page.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div>
+        <h1>稳健签收</h1>
+        <p>现场称重带误差 · 分项闭区间秤卡 × 总秤卡合计约束 · 最坏货组必须真实存在</p>
+      </div>
+      <div class="buttons">
+        <a class="file" href="index.html" style="text-decoration:none">← 回到梁体工坊</a>
+        <a class="file" href="examples/signoff-j6-session.json" download>下载 J6 会话</a>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="cards-title">
+      <div class="heading"><h2 id="cards-title">现场秤卡（闭区间，可改为实测端点）</h2><output id="feasible-count"></output></div>
+      <div class="signoff-grid">
+        <div class="card-editor" id="card-editor">
+          <div class="card-row"><label>玻璃 Glass</label><input id="g-lo" inputmode="decimal" aria-label="玻璃下限"><span style="text-align:center;color:var(--sub)">—</span><input id="g-hi" inputmode="decimal" aria-label="玻璃上限"></div>
+          <div class="card-row"><label>线轴 Coil</label><input id="c-lo" inputmode="decimal" aria-label="线轴下限"><span style="text-align:center;color:var(--sub)">—</span><input id="c-hi" inputmode="decimal" aria-label="线轴上限"></div>
+          <div class="card-row"><label>标块 Token</label><input id="t-lo" inputmode="decimal" aria-label="标块下限"><span style="text-align:center;color:var(--sub)">—</span><input id="t-hi" inputmode="decimal" aria-label="标块上限"></div>
+          <div class="card-row"><label>总秤合计</label><input id="T-lo" inputmode="decimal" aria-label="总秤下限"><span style="text-align:center;color:var(--sub)">—</span><input id="T-hi" inputmode="decimal" aria-label="总秤上限"></div>
+          <div class="preset-row">
+            <button id="preset-amended" type="button">采用修正总秤卡 [23/4, 49/8]</button>
+            <button id="preset-first" type="button">初版宽总卡 [11/2, 13/2]</button>
+            <button id="preset-reset" type="button">恢复全部默认卡片</button>
+          </div>
+          <p class="muted">端点支持整数、小数（如 2.75）或分数（如 11/4）。玻璃卡朝低侧展开、线轴卡朝高侧展开，二者不确定方向不相同；总秤卡约束的是同一组货 g+c+t。修改后即时用精确有理枚举重算可行多面体顶点。</p>
+          <p id="notice" class="notice-line" role="status" aria-live="polite"></p>
+        </div>
+        <div>
+          <div id="verdict" class="verdict-banner"></div>
+          <p class="muted" id="corner-check" style="margin-top:10px"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare" id="compare" aria-label="P4 与 J6 稳健对比"></section>
+
+    <section class="panel" style="margin-top:13px" aria-labelledby="rank-title">
+      <div class="heading"><h2 id="rank-title">允许的「一次挪货 或 一次移足」候选排序</h2><output>按 可签 → 少碰玻璃 → 最紧余量</output></div>
+      <div class="table-wrap" style="max-height:none">
+        <table class="rank-table">
+          <thead><tr><th>候选动作</th><th class="num">碰玻璃次数</th><th>稳健结论</th><th class="num">最紧余量</th><th>说明</th></tr></thead>
+          <tbody id="rank-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:13px" aria-labelledby="evidence-title">
+      <div class="heading"><h2 id="evidence-title">J6 可行货组顶点与反力证据（每个最坏组都真实存在）</h2><output id="vertex-note"></output></div>
+      <p class="muted">反应按固定货位 (玻璃3, 线轴6, 标块8) 与座位 P=4 / J=6 精确计算；高亮行即 J 超载最坏货组 (11/4, 17/8, 5/4)，它是秤卡交集的顶点且合计恰为总卡上界 49/8。</p>
+      <div class="table-wrap">
+        <table class="evidence">
+          <thead><tr><th>#</th><th>玻璃 g</th><th>线轴 c</th><th>标块 t</th><th>合计 S</th><th>P 反力</th><th>J 反力</th></tr></thead>
+          <tbody id="vertex-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:13px">
+      <h2>签收口径</h2>
+      <p class="muted" style="margin-top:8px;line-height:1.7">
+        方案：货位保持原 (3,6,8)，<strong>不挪任何货、玻璃接触 0 次</strong>；只做一次足动作——把备脚 <code>J</code> 装到注册真实座位 <code>6</code>，原脚 <code>P</code> 留在 <code>4</code>。
+        在卡片可行集的全部 10 个顶点上，P 反力 ∈ [23/8, 15/4]（额定 6），J 反力 ∈ [2, 13/4]（额定 4），两脚均无负反力；
+        最小验收余量为 <strong>3/4</strong>（J 距超载），负反力余量最小为 J=2、P=23/8。
+        对照 P4 单脚：|力矩| ∈ [4, 13/2] 全程越过单脚 ±2 上限，且总载重最坏 49/8 &gt; P 额定 6，故 P4 不可签；
+         tempting 的玻璃左移到 2 只会让标称力矩恰好等于 2（零余量），稳健最坏仍为 15/4 且总载重破额，且要付出唯一一次挪货并碰到玻璃。
+        命令行复核：<code>node scripts/signoff.mjs</code>；测试：<code>node --test</code>。
+      </p>
+    </section>
+  </main>
+</body>
+</html>

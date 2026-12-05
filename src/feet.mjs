@@ -1,6 +1,6 @@
 export const BASE_FEET = Object.freeze({P:4});
 export const RATING = Object.freeze({P:6,Q:6,J:4});
-const SPARE_SOCKET={Q:5,J:6};
+export const SPARE_SOCKET = Object.freeze({Q:5,J:6});
 
 export function orderFeet(feet) {
   return Object.entries(feet).sort((left,right) => left[1] - right[1]);

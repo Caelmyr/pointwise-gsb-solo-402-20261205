@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "type": "fit",
+      "id": "J"
+    },
+    {
+      "type": "cargo",
+      "id": "glass",
+      "delta": 1
+    },
+    {
+      "type": "cargo",
+      "id": "coil",
+      "delta": 1
+    }
+  ]
+}

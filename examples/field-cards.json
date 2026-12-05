@@ -1,0 +1,9 @@
+{
+  "_comment": "Bearing Shift gsb_solo_402_6 field scale cards. Endpoints are exact rationals as strings (also accepts decimal numbers). The total card constrains the SAME group glass+coil+token.",
+  "cards": {
+    "glass": ["11/4", "3"],
+    "coil": ["2", "9/4"],
+    "token": ["3/4", "5/4"]
+  },
+  "total": ["23/4", "49/8"]
+}

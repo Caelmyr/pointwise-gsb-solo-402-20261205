@@ -1,0 +1,740 @@
+{
+  "cardSource": "内置现场秤卡（任务 gsb_solo_402_6 标定）",
+  "scenario": {
+    "slots": {
+      "glass": 3,
+      "coil": 6,
+      "token": 8
+    },
+    "feet": {
+      "P": 4
+    },
+    "ratings": {
+      "P": 6,
+      "Q": 6,
+      "J": 4
+    },
+    "cards": {
+      "glass": [
+        "11/4",
+        "3"
+      ],
+      "coil": [
+        "2",
+        "9/4"
+      ],
+      "token": [
+        "3/4",
+        "5/4"
+      ]
+    },
+    "total": [
+      "23/4",
+      "49/8"
+    ]
+  },
+  "recommended": {
+    "id": "fit-J",
+    "label": "装备脚 J 到真实座位 6（一次足动作，不碰玻璃）",
+    "glassTouches": 0,
+    "ok": true
+  },
+  "plans": [
+    {
+      "id": "fit-J",
+      "label": "装备脚 J 到真实座位 6（一次足动作，不碰玻璃）",
+      "glassTouches": 0,
+      "ok": true,
+      "tightestMargin": "3/4",
+      "cert": {
+        "ok": true,
+        "feasibleSet": true,
+        "vertexCount": 10,
+        "tightestMargin": "3/4",
+        "checks": [
+          {
+            "kind": "no-pull",
+            "foot": "P",
+            "passed": true,
+            "margin": "23/8",
+            "message": "P 最小反力 23/8（最坏货组 (玻璃 11/4, 线轴 2, 标块 5/4)）；不得为负。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "2",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2,
+              "tokenValue": 1.25,
+              "sum": "6",
+              "sumValue": 6
+            },
+            "worstValue": "23/8"
+          },
+          {
+            "kind": "overload",
+            "foot": "P",
+            "passed": true,
+            "margin": "9/4",
+            "message": "P 最大反力 15/4 / 额定 6（最坏货组 (玻璃 3, 线轴 2, 标块 3/4)）。",
+            "worst": {
+              "glass": "3",
+              "coil": "2",
+              "token": "3/4",
+              "glassValue": 3,
+              "coilValue": 2,
+              "tokenValue": 0.75,
+              "sum": "23/4",
+              "sumValue": 5.75
+            },
+            "worstValue": "15/4"
+          },
+          {
+            "kind": "no-pull",
+            "foot": "J",
+            "passed": true,
+            "margin": "2",
+            "message": "J 最小反力 2（最坏货组 (玻璃 3, 线轴 2, 标块 3/4)）；不得为负。",
+            "worst": {
+              "glass": "3",
+              "coil": "2",
+              "token": "3/4",
+              "glassValue": 3,
+              "coilValue": 2,
+              "tokenValue": 0.75,
+              "sum": "23/4",
+              "sumValue": 5.75
+            },
+            "worstValue": "2"
+          },
+          {
+            "kind": "overload",
+            "foot": "J",
+            "passed": true,
+            "margin": "3/4",
+            "message": "J 最大反力 13/4 / 额定 4（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "13/4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fit-Q",
+      "label": "装备脚 Q 到真实座位 5（一次足动作，不碰玻璃）",
+      "glassTouches": 0,
+      "ok": false,
+      "tightestMargin": "-1/2",
+      "cert": {
+        "ok": false,
+        "feasibleSet": true,
+        "vertexCount": 10,
+        "tightestMargin": "-1/2",
+        "checks": [
+          {
+            "kind": "no-pull",
+            "foot": "P",
+            "passed": false,
+            "margin": "-3/8",
+            "message": "P 最小反力 -3/8（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）；不得为负。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "-3/8"
+          },
+          {
+            "kind": "overload",
+            "foot": "P",
+            "passed": true,
+            "margin": "17/4",
+            "message": "P 最大反力 7/4 / 额定 6（最坏货组 (玻璃 3, 线轴 2, 标块 3/4)）。",
+            "worst": {
+              "glass": "3",
+              "coil": "2",
+              "token": "3/4",
+              "glassValue": 3,
+              "coilValue": 2,
+              "tokenValue": 0.75,
+              "sum": "23/4",
+              "sumValue": 5.75
+            },
+            "worstValue": "7/4"
+          },
+          {
+            "kind": "no-pull",
+            "foot": "Q",
+            "passed": true,
+            "margin": "4",
+            "message": "Q 最小反力 4（最坏货组 (玻璃 3, 线轴 2, 标块 3/4)）；不得为负。",
+            "worst": {
+              "glass": "3",
+              "coil": "2",
+              "token": "3/4",
+              "glassValue": 3,
+              "coilValue": 2,
+              "tokenValue": 0.75,
+              "sum": "23/4",
+              "sumValue": 5.75
+            },
+            "worstValue": "4"
+          },
+          {
+            "kind": "overload",
+            "foot": "Q",
+            "passed": false,
+            "margin": "-1/2",
+            "message": "Q 最大反力 13/2 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "13/2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide-coil-left",
+      "label": "把线轴从 6 左移到 5（一次挪货）",
+      "glassTouches": 0,
+      "ok": false,
+      "tightestMargin": "-19/8",
+      "cert": {
+        "ok": false,
+        "feasibleSet": true,
+        "vertexCount": 10,
+        "tightestMargin": "-19/8",
+        "checks": [
+          {
+            "kind": "no-pull",
+            "foot": "P",
+            "passed": true,
+            "margin": "23/4",
+            "message": "P 最小反力 23/4（最坏货组 (玻璃 11/4, 线轴 2, 标块 1)）；不得为负。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "2",
+              "token": "1",
+              "glassValue": 2.75,
+              "coilValue": 2,
+              "tokenValue": 1,
+              "sum": "23/4",
+              "sumValue": 5.75
+            },
+            "worstValue": "23/4"
+          },
+          {
+            "kind": "overload",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "P 最大反力 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          },
+          {
+            "kind": "single-torque",
+            "foot": "P",
+            "passed": false,
+            "margin": "-19/8",
+            "message": "单脚 P 最大 |力矩| 35/8，上限 ±2（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "35/8"
+          },
+          {
+            "kind": "single-total",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "单脚 P 总载重最大 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide-token-left",
+      "label": "把标块从 8 左移到 7（一次挪货）",
+      "glassTouches": 0,
+      "ok": false,
+      "tightestMargin": "-13/4",
+      "cert": {
+        "ok": false,
+        "feasibleSet": true,
+        "vertexCount": 10,
+        "tightestMargin": "-13/4",
+        "checks": [
+          {
+            "kind": "no-pull",
+            "foot": "P",
+            "passed": true,
+            "margin": "23/4",
+            "message": "P 最小反力 23/4（最坏货组 (玻璃 11/4, 线轴 2, 标块 1)）；不得为负。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "2",
+              "token": "1",
+              "glassValue": 2.75,
+              "coilValue": 2,
+              "tokenValue": 1,
+              "sum": "23/4",
+              "sumValue": 5.75
+            },
+            "worstValue": "23/4"
+          },
+          {
+            "kind": "overload",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "P 最大反力 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          },
+          {
+            "kind": "single-torque",
+            "foot": "P",
+            "passed": false,
+            "margin": "-13/4",
+            "message": "单脚 P 最大 |力矩| 21/4，上限 ±2（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "21/4"
+          },
+          {
+            "kind": "single-total",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "单脚 P 总载重最大 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "keep-p4",
+      "label": "维持原脚 P 在 4（不做动作）",
+      "glassTouches": 0,
+      "ok": false,
+      "tightestMargin": "-9/2",
+      "cert": {
+        "ok": false,
+        "feasibleSet": true,
+        "vertexCount": 10,
+        "tightestMargin": "-9/2",
+        "checks": [
+          {
+            "kind": "no-pull",
+            "foot": "P",
+            "passed": true,
+            "margin": "23/4",
+            "message": "P 最小反力 23/4（最坏货组 (玻璃 11/4, 线轴 2, 标块 1)）；不得为负。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "2",
+              "token": "1",
+              "glassValue": 2.75,
+              "coilValue": 2,
+              "tokenValue": 1,
+              "sum": "23/4",
+              "sumValue": 5.75
+            },
+            "worstValue": "23/4"
+          },
+          {
+            "kind": "overload",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "P 最大反力 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          },
+          {
+            "kind": "single-torque",
+            "foot": "P",
+            "passed": false,
+            "margin": "-9/2",
+            "message": "单脚 P 最大 |力矩| 13/2，上限 ±2（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "13/2"
+          },
+          {
+            "kind": "single-total",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "单脚 P 总载重最大 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide-coil-right",
+      "label": "把线轴从 6 右移到 7（一次挪货）",
+      "glassTouches": 0,
+      "ok": false,
+      "tightestMargin": "-53/8",
+      "cert": {
+        "ok": false,
+        "feasibleSet": true,
+        "vertexCount": 10,
+        "tightestMargin": "-53/8",
+        "checks": [
+          {
+            "kind": "no-pull",
+            "foot": "P",
+            "passed": true,
+            "margin": "23/4",
+            "message": "P 最小反力 23/4（最坏货组 (玻璃 11/4, 线轴 2, 标块 1)）；不得为负。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "2",
+              "token": "1",
+              "glassValue": 2.75,
+              "coilValue": 2,
+              "tokenValue": 1,
+              "sum": "23/4",
+              "sumValue": 5.75
+            },
+            "worstValue": "23/4"
+          },
+          {
+            "kind": "overload",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "P 最大反力 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          },
+          {
+            "kind": "single-torque",
+            "foot": "P",
+            "passed": false,
+            "margin": "-53/8",
+            "message": "单脚 P 最大 |力矩| 69/8，上限 ±2（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "69/8"
+          },
+          {
+            "kind": "single-total",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "单脚 P 总载重最大 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide-glass-left",
+      "label": "把玻璃从 3 左移到 2（一次挪货）",
+      "glassTouches": 1,
+      "ok": false,
+      "tightestMargin": "-7/4",
+      "cert": {
+        "ok": false,
+        "feasibleSet": true,
+        "vertexCount": 10,
+        "tightestMargin": "-7/4",
+        "checks": [
+          {
+            "kind": "no-pull",
+            "foot": "P",
+            "passed": true,
+            "margin": "23/4",
+            "message": "P 最小反力 23/4（最坏货组 (玻璃 11/4, 线轴 2, 标块 1)）；不得为负。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "2",
+              "token": "1",
+              "glassValue": 2.75,
+              "coilValue": 2,
+              "tokenValue": 1,
+              "sum": "23/4",
+              "sumValue": 5.75
+            },
+            "worstValue": "23/4"
+          },
+          {
+            "kind": "overload",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "P 最大反力 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          },
+          {
+            "kind": "single-torque",
+            "foot": "P",
+            "passed": false,
+            "margin": "-7/4",
+            "message": "单脚 P 最大 |力矩| 15/4，上限 ±2（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "15/4"
+          },
+          {
+            "kind": "single-total",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "单脚 P 总载重最大 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide-glass-right",
+      "label": "把玻璃从 3 右移到 4（一次挪货）",
+      "glassTouches": 1,
+      "ok": false,
+      "tightestMargin": "-29/4",
+      "cert": {
+        "ok": false,
+        "feasibleSet": true,
+        "vertexCount": 10,
+        "tightestMargin": "-29/4",
+        "checks": [
+          {
+            "kind": "no-pull",
+            "foot": "P",
+            "passed": true,
+            "margin": "23/4",
+            "message": "P 最小反力 23/4（最坏货组 (玻璃 11/4, 线轴 2, 标块 1)）；不得为负。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "2",
+              "token": "1",
+              "glassValue": 2.75,
+              "coilValue": 2,
+              "tokenValue": 1,
+              "sum": "23/4",
+              "sumValue": 5.75
+            },
+            "worstValue": "23/4"
+          },
+          {
+            "kind": "overload",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "P 最大反力 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          },
+          {
+            "kind": "single-torque",
+            "foot": "P",
+            "passed": false,
+            "margin": "-29/4",
+            "message": "单脚 P 最大 |力矩| 37/4，上限 ±2（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "37/4"
+          },
+          {
+            "kind": "single-total",
+            "foot": "P",
+            "passed": false,
+            "margin": "-1/8",
+            "message": "单脚 P 总载重最大 49/8 / 额定 6（最坏货组 (玻璃 11/4, 线轴 17/8, 标块 5/4)）。",
+            "worst": {
+              "glass": "11/4",
+              "coil": "17/8",
+              "token": "5/4",
+              "glassValue": 2.75,
+              "coilValue": 2.125,
+              "tokenValue": 1.25,
+              "sum": "49/8",
+              "sumValue": 6.125
+            },
+            "worstValue": "49/8"
+          }
+        ]
+      }
+    }
+  ]
+}

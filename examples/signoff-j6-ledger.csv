@@ -1,0 +1,4 @@
+Move,Action,Glass slot,Coil slot,Token slot,P slot,Q slot,J slot,Torque,P load,Q load,J load,Quick ticket,Original ticket
+1,fit J,2,5,8,4,,6,,6,,0,false,false
+2,glass right,3,5,8,4,,6,,9/2,,3/2,false,false
+3,coil right,3,6,8,4,,6,,7/2,,5/2,false,false
